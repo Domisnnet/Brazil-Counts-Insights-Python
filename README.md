@@ -13,6 +13,7 @@
 
 > Bem-vindo ao `Brazil Counts!` Uma solução de Business Intelligence `Open Source` desenvolvida para visualizar a população dos estados brasileiros. O projeto visa resolver a dor de comparar população por estado e por região sem precisar abrir planilha, utilizando dados do `IBGE - Estimativas de 2024.`
 
+
 ---
 
 ## 📚 Tabela de Conteúdo
@@ -23,6 +24,7 @@
 | [![2. Techs](https://img.shields.io/badge/2%20-%20Techs-2196F3)](#tecnologias-utilizadas) | [![6. Estrutura](https://img.shields.io/badge/6%20-%20Estrutura-009688)](#estrutura-do-projeto) | [![10. Créditos](https://img.shields.io/badge/10%20-%20Créditos-607D8B)](#créditos) |
 | [![3. Acessar](https://img.shields.io/badge/3%20-%20Rodar-FF9800)](como-acessar) | [![7. Contribuir](https://img.shields.io/badge/7%20-%20Contribuir-3F51B5)](#como-contribuir) | [![11. Licença](https://img.shields.io/badge/11%20-%20Licença-E91E63)](#licenca) |
 | [![4. Insights](https://img.shields.io/badge/4%20-%20Insights-9C27B0)](#insights-principais) | [![8. FAQ](https://img.shields.io/badge/8%20-%20FAQ-FFC107)](#faq) | [![12. Perfil](https://img.shields.io/badge/12%20-%20Perfil-212121)](#perfil-do-github) |
+
 
 ---
 
@@ -52,7 +54,7 @@ Este Dashboard atua como uma camada de inteligência sobre os dados do IBGE. Atr
 Clique no botão abaixo para testar a interface do Finans em tempo real:
 
 <div align="left">
-  <a href="https://brazil-counts.web.app/" target="_blank">
+  <a href="https://brazil-counts-insights-python.onrender.com" target="_blank">
     <img alt="Botão Acessar" src="src/assets/images/botão.webp" height="70" />
   </a>
 </div>
