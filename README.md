@@ -9,7 +9,7 @@
 ![Tech](https://img.shields.io/badge/Tech-HTML%20%7C%20CSS%20%7C%20JavaScript-blue?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 ![Data](https://img.shields.io/badge/Data-JSON-yellow?style=flat-square)
-![Imagem Dashboard](src/assets/images/brazil.png)
+![Imagem Dashboard](src/assets/images/brazil-counts.png)
 
 > Bem-vindo ao `Brazil Counts!` Uma solução de Business Intelligence `Open Source` desenvolvida para visualizar a população dos estados brasileiros. O projeto visa resolver a dor de comparar população por estado e por região sem precisar abrir planilha, utilizando dados do `IBGE - Estimativas de 2024.`
 
