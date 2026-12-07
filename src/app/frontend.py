@@ -10,35 +10,41 @@ import streamlit as st
 from data_model import load_data, resumo_por_regiao, kpis
 
 C = {
-    "bg": "#0d1117", "card": "#161b22", "accent": "#00A8FF",
-    "text": "#c9d1d9", "border": "#30363d",
-    "danger": "#ff5555", "success": "#22c55e", "warning": "#fbbf24",
+  "accent": "#00A8FF",
+  "border": "#30363d",
+  "bg": "#0d1117", 
+  "card": "#161b22", 
+  "danger": "#ff5555", 
+  "success": "#22c55e",
+  "text": "#c9d1d9", 
+  "warning": "#fbbf24"
 }
 
 REGION_COLORS = {
-    "Norte": "#00A8FF", "Nordeste": "#fbbf24",
-    "Centro-Oeste": "#a78bfa", "Sudeste": "#ff5555", "Sul": "#22c55e",
+  "Centro-Oeste": "#a78bfa", 
+  "Norte": "#00A8FF", 
+  "Nordeste": "#fbbf24",
+  "Sudeste": "#ff5555", 
+  "Sul": "#22c55e"
 }
 
 PLOTLY_THEME = dict(
-    paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-    font=dict(family="Inter, system-ui, sans-serif", color="#c9d1d9", size=12),
-    margin=dict(l=20, r=20, t=50, b=20),
-    hoverlabel=dict(bgcolor="#161b22", bordercolor="#00A8FF", font_color="#fff"),
+  paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+  font=dict(family="Inter, system-ui, sans-serif", color="#c9d1d9", size=12),
+  margin=dict(l=20, r=20, t=50, b=20),
+  hoverlabel=dict(bgcolor="#161b22", bordercolor="#00A8FF", font_color="#fff")
 )
 
 GEOJSON_PATH = Path(__file__).resolve().parents[2] / "data" / "raw" / "br_states.geojson"
 GEOJSON_URL = "https://raw.githubusercontent.com/giuliano-macedo/geodata-br-states/main/geojson/br_states.json"
 
 st.set_page_config(
-    page_title="Brazil Counts", page_icon="🇧🇷",
-    layout="wide", initial_sidebar_state="collapsed",
+  page_title="Brazil Counts", page_icon="🇧🇷", layout="wide", initial_sidebar_state="collapsed"
 )
 
-
-# ─── CSS com responsividade ───
+# ─── CSS ───
 def render_css():
-    st.html("""
+  st.html("""
     <style>
       header[data-testid="stHeader"], [data-testid="stToolbar"],
       [data-testid="stDecoration"], [data-testid="stStatusWidget"]
@@ -234,24 +240,19 @@ def render_css():
     </style>"""
   )
 
-
 # ─── GeoJSON ───
 @st.cache_data(show_spinner=False)
 def load_geojson():
-    if not GEOJSON_PATH.exists():
-        st.warning(
-            "⚠️ GeoJSON não encontrado em `data/raw/br_states.geojson`. "
-            "Rode `python download_geojson.py` na raiz do projeto "
-            "(ou adicione o script ao buildCommand no Render)."
-        )
-        return None
-    with open(GEOJSON_PATH, "r", encoding="utf-8") as f:
-        return json.load(f)
-
+  if not GEOJSON_PATH.exists(): st.warning(
+    "⚠️ GeoJSON não encontrado em `data/raw/br_states.geojson`. "
+    "Rode `python download_geojson.py` na raiz do projeto "
+  )
+  return None
+  with open(GEOJSON_PATH, "r", encoding="utf-8") as f: return json.load(f)
 
 # ─── Componentes visuais ───
 def render_header():
-    st.html("""
+  st.html("""
     <div class="custom-header">
       <div class="header-left">
         <div class="epic-logo">🇧🇷</div>
@@ -265,19 +266,19 @@ def render_header():
         <div class="pill">Plotly</div>
         <div class="pill pill-green">Python 3</div>
       </div>
-    </div>""")
-
+    </div>"""
+  )
 
 def render_hero():
-    st.html("""
+  st.html("""
     <div class="hero">
       <h2>Panorama Demográfico 🇧🇷</h2>
       <p>Explore a distribuição populacional por estado e região — filtre, compare e descubra padrões em tempo real.</p>
-    </div>""")
-
+    </div>"""
+  )
 
 def render_footer():
-    st.html("""
+  st.html("""
     <div class="custom-footer">
       <div class="footer-left">
         <div class="footer-logo">🇧🇷</div>
@@ -286,235 +287,207 @@ def render_footer():
           <div class="footer-sub">© 2026 — Fonte: IBGE Estimativas 2024</div>
         </div>
       </div>
-    </div>""")
-
+    </div>"""
+  )
 
 def render_kpis(df):
-    k = kpis(df)
-    cols = st.columns(4)
-    dados = [
-        ("👥", "População Total", f"{k['total_mi']:.1f} mi", f"{k['num_estados']} estados", C["accent"]),
-        ("🏆", "Maior Estado", k["maior_estado"], f"{k['maior_pop']/1e6:.1f} mi hab.", C["danger"]),
-        ("🌱", "Menor Estado", k["menor_estado"], f"{k['menor_pop']/1e6:.1f} mi hab.", C["warning"]),
-        ("🗺️", "Região Top", k["regiao_top"], f"{k['regiao_top_pop']/1e6:.1f} mi hab.", C["success"]),
-    ]
-    for col, (icon, label, value, sub, cor) in zip(cols, dados):
-        with col:
-            st.html(f"""
-            <div class="kpi-card" style="--accent:{cor};">
-              <div class="kpi-icon">{icon}</div>
-              <div>
-                <div class="kpi-label">{label}</div>
-                <div class="kpi-value">{value}</div>
-                <div class="kpi-delta">{sub}</div>
-              </div>
-            </div>""")
-
+  k = kpis(df)
+  cols = st.columns(4)
+  dados = [
+    ("👥", "População Total", f"{k['total_mi']:.1f} mi", f"{k['num_estados']} estados", C["accent"]),
+    ("🏆", "Maior Estado", k["maior_estado"], f"{k['maior_pop']/1e6:.1f} mi hab.", C["danger"]),
+    ("🌱", "Menor Estado", k["menor_estado"], f"{k['menor_pop']/1e6:.1f} mi hab.", C["warning"]),
+    ("🗺️", "Região Top", k["regiao_top"], f"{k['regiao_top_pop']/1e6:.1f} mi hab.", C["success"]),
+  ]
+  for col, (icon, label, value, sub, cor) in zip(cols, dados):
+    with col:
+      st.html(f"""
+        <div class="kpi-card" style="--accent:{cor};">
+          <div class="kpi-icon">{icon}</div>
+          <div>
+            <div class="kpi-label">{label}</div>
+            <div class="kpi-value">{value}</div>
+            <div class="kpi-delta">{sub}</div>
+          </div>
+        </div>"""
+      )
 
 # ─── Gráficos ───
 def build_bar(df, top_n=10):
-    top = df.nlargest(top_n, "populacao").sort_values("populacao")
-    fig = go.Figure(go.Bar(
-        x=top["populacao_mi"], y=top["estado"], orientation="h",
-        marker=dict(
-            color=top["populacao_mi"],
-            colorscale=[[0, "#22c55e"], [0.5, "#00A8FF"], [1, "#a78bfa"]],
-            line=dict(color="rgba(255,255,255,0.1)", width=0.5),
-        ),
-        hovertemplate="<b>%{y}</b><br>%{x:.2f} mi hab.<extra></extra>",
-    ))
-    fig.update_layout(**PLOTLY_THEME)
-    fig.update_layout(
-        title=dict(text=f"Top {top_n} Estados mais Populosos", font=dict(size=15, color="#fff"), x=0),
-        height=420, showlegend=False,
-    )
-    fig.update_xaxes(title="População (milhões)", gridcolor="rgba(255,255,255,0.1)")
-    fig.update_yaxes(gridcolor="rgba(255,255,255,0.05)")
-    return fig
-
+  top = df.nlargest(top_n, "populacao").sort_values("populacao")
+  fig = go.Figure(go.Bar(
+    x=top["populacao_mi"], y=top["estado"], orientation="h",
+    marker=dict(
+      color=top["populacao_mi"],
+      colorscale=[[0, "#22c55e"], [0.5, "#00A8FF"], [1, "#a78bfa"]],
+      line=dict(color="rgba(255,255,255,0.1)", width=0.5)
+    ),
+    hovertemplate="<b>%{y}</b><br>%{x:.2f} mi hab.<extra></extra>"
+  ))
+  fig.update_layout(**PLOTLY_THEME)
+  fig.update_layout(
+    title=dict(text=f"Top {top_n} Estados mais Populosos", font=dict(size=15, color="#fff"), x=0),
+    height=420, showlegend=False
+  )
+  fig.update_xaxes(title="População (milhões)", gridcolor="rgba(255,255,255,0.1)")
+  fig.update_yaxes(gridcolor="rgba(255,255,255,0.05)")
+  return fig
 
 def build_bubble(df):
-    res = resumo_por_regiao(df)
-    fig = go.Figure()
-    for _, row in res.iterrows():
-        fig.add_trace(go.Scatter(
-            x=[row["populacao"] / 1e6],
-            y=[row["regiao"]],
-            mode="markers+text",
-            marker=dict(
-                size=[row["populacao"] / 1e5],
-                color=REGION_COLORS.get(row["regiao"], "#00A8FF"),
-                line=dict(color="rgba(255,255,255,0.5)", width=1.5),
-                opacity=0.85,
-            ),
-            text=[f"{row['populacao']/1e6:.1f} mi"],
-            textposition="middle center",
-            textfont=dict(color="white", size=11, weight="bold"),
-            hovertemplate=f"<b>{row['regiao']}</b><br>{row['populacao']/1e6:.1f} mi hab.<extra></extra>",
-            showlegend=False,
-        ))
-    fig.update_layout(**PLOTLY_THEME)
-    fig.update_layout(
-        title=dict(text="Regiões — Bolhas por População", font=dict(size=15, color="#fff"), x=0),
-        height=420,
-        xaxis=dict(title="População (milhões)", showgrid=True, gridcolor="rgba(255,255,255,0.1)"),
-        yaxis=dict(title="", showgrid=False),
-    )
-    return fig
-
+  res = resumo_por_regiao(df)
+  fig = go.Figure()
+  for _, row in res.iterrows(): fig.add_trace(go.Scatter(
+    x=[row["populacao"] / 1e6],
+    y=[row["regiao"]],
+    mode="markers+text",
+    marker=dict(
+      size=[row["populacao"] / 1e5],
+      color=REGION_COLORS.get(row["regiao"], "#00A8FF"),
+      line=dict(color="rgba(255,255,255,0.5)", width=1.5),
+      opacity=0.85
+    ),
+    text=[f"{row['populacao']/1e6:.1f} mi"],
+    textposition="middle center",
+    textfont=dict(color="white", size=11, weight="bold"),
+    hovertemplate=f"<b>{row['regiao']}</b><br>{row['populacao']/1e6:.1f} mi hab.<extra></extra>",
+    showlegend=False
+  ))
+  fig.update_layout(**PLOTLY_THEME)
+  fig.update_layout(
+    title=dict(text="Regiões — Bolhas por População", font=dict(size=15, color="#fff"), x=0),
+    height=420,
+    xaxis=dict(title="População (milhões)", showgrid=True, gridcolor="rgba(255,255,255,0.1)"),
+    yaxis=dict(title="", showgrid=False),
+  )
+  return fig
 
 def build_choropleth(df, geojson):
-    fig = px.choropleth(
-        df,
-        geojson=geojson,
-        locations="sigla",
-        featureidkey="properties.sigla",
-        color="populacao_mi",
-        color_continuous_scale=[
-            [0.0, "rgba(0,168,255,0.15)"],
-            [0.5, "#00A8FF"],
-            [1.0, "#22c55e"],
-        ],
-        hover_name="estado",
-        hover_data={"populacao_mi": ":.2f", "regiao": True, "sigla": False},
-        labels={"populacao_mi": "População (mi)", "regiao": "Região"},
+  fig = px.choropleth(
+    df,
+    geojson=geojson,
+    locations="sigla",
+    featureidkey="properties.sigla",
+    color="populacao_mi",
+    color_continuous_scale=[[0.0, "rgba(0,168,255,0.15)"], [0.5, "#00A8FF"], [1.0, "#22c55e"]],
+    hover_name="estado",
+    hover_data={"populacao_mi": ":.2f", "regiao": True, "sigla": False},
+    labels={"populacao_mi": "População (mi)", "regiao": "Região"},
+  )
+  fig.update_geos(
+    fitbounds="locations",
+    visible=False,
+    bgcolor="rgba(0,0,0,0)",
+    showcountries=False,
+    showcoastlines=False,
+    showland=False
+  )
+  fig.update_layout(**PLOTLY_THEME)
+  fig.update_layout(
+    title=dict(text="Mapa de Calor — População por Estado", font=dict(size=15, color="#fff"), x=0),
+    height=520,
+    coloraxis_colorbar=dict(
+      title="Milhões", tickfont=dict(color="#c9d1d9"), titlefont=dict(color="#c9d1d9")
     )
-    fig.update_geos(
-        fitbounds="locations",
-        visible=False,
-        bgcolor="rgba(0,0,0,0)",
-        showcountries=False,
-        showcoastlines=False,
-        showland=False,
-    )
-    fig.update_layout(**PLOTLY_THEME)
-    fig.update_layout(
-        title=dict(text="Mapa de Calor — População por Estado", font=dict(size=15, color="#fff"), x=0),
-        height=520,
-        coloraxis_colorbar=dict(
-            title="Milhões",
-            tickfont=dict(color="#c9d1d9"),
-            titlefont=dict(color="#c9d1d9"),
-        ),
-    )
-    return fig
-
+  )
+  return fig
 
 def build_treemap(df):
-    res = resumo_por_regiao(df)
-    fig = px.treemap(
-        res, path=["regiao"], values="populacao",
-        color="regiao", color_discrete_map=REGION_COLORS,
-    )
-    fig.update_traces(
-        textinfo="label+percent entry",
-        textfont=dict(color="#fff", size=13),
-        hovertemplate="<b>%{label}</b><br>%{value:,.0f} hab.<extra></extra>",
-    )
-    fig.update_layout(**PLOTLY_THEME)
-    fig.update_layout(
-        title=dict(text="Treemap — Regiões por População", font=dict(size=15, color="#fff"), x=0),
-        height=400,
-    )
-    return fig
-
+  res = resumo_por_regiao(df)
+  fig = px.treemap(
+    res, path=["regiao"], values="populacao", color="regiao", color_discrete_map=REGION_COLORS
+  )
+  fig.update_traces(
+    textinfo="label+percent entry",
+    textfont=dict(color="#fff", size=13),
+    hovertemplate="<b>%{label}</b><br>%{value:,.0f} hab.<extra></extra>"
+  )
+  fig.update_layout(**PLOTLY_THEME)
+  fig.update_layout(
+    title=dict(text="Treemap — Regiões por População", font=dict(size=15, color="#fff"), x=0), height=400
+  )
+  return fig
 
 def gerar_insight(df, k):
-    top = df.nlargest(3, "populacao")
-    return (
-        f"Os 3 estados mais populosos (<strong>{', '.join(top['estado'])}</strong>) "
-        f"concentram <strong>{top['populacao'].sum()/df['populacao'].sum()*100:.1f}%</strong> "
-        f"da população brasileira. A região <strong>{k['regiao_top']}</strong> lidera com "
-        f"<strong>{k['regiao_top_pop']/1e6:.1f} milhões</strong> de habitantes."
-    )
-
+  top = df.nlargest(3, "populacao")
+  return (
+    f"Os 3 estados mais populosos (<strong>{', '.join(top['estado'])}</strong>) "
+    f"concentram <strong>{top['populacao'].sum()/df['populacao'].sum()*100:.1f}%</strong> "
+    f"da população brasileira. A região <strong>{k['regiao_top']}</strong> lidera com "
+    f"<strong>{k['regiao_top_pop']/1e6:.1f} Milhões</strong> de Habitantes."
+  )
 
 # ─── Dashboard ───
 def render_dashboard(df, geojson):
-    st.markdown(
-        '<div style="display:flex;justify-content:space-between;padding-bottom:12px;'
-        'margin-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.18);">'
-        '<div><h3 style="margin:0;font-size:18px;color:#fff;">🎛 Brazil Counts Command Center</h3>'
-        '<span style="font-size:11px;letter-spacing:1.2px;color:#cbd5e1;text-transform:uppercase;">'
-        'Dashboard • Distribuição Populacional</span></div>'
-        '<div class="pill pill-gold">LIVE</div></div>',
-        unsafe_allow_html=True,
-    )
-
-    col_filtro, col_btn = st.columns([3, 1])
-    with col_filtro:
-        regioes = ["Todas"] + sorted(df["regiao"].unique().tolist())
-        regiao_sel = st.selectbox("Filtrar por Região", regioes, index=0)
-    with col_btn:
-        st.markdown('<div style="height: 28px;"></div>', unsafe_allow_html=True)
-        st.button("🔥 ATUALIZAR")
-
-    if regiao_sel != "Todas":
-        df_view = df[df["regiao"] == regiao_sel].copy()
-    else:
-        df_view = df.copy()
-
-    k = kpis(df_view)
-    if k:
-        render_kpis(df_view)
-
-    # Seletor de visualização (mobile-first)
-    modo_visual = st.radio(
-        "Visualização",
-        ["📊 Gráficos", "🗺️ Mapa"],
-        horizontal=True,
-        label_visibility="collapsed",
-        key="modo_visual"
-    )
-
-    if modo_visual == "🗺️ Mapa" and geojson is not None:
-        with st.container(border=True, key="card_bi_map"):
-            st.html(f"""
-            <div style="padding:0 0 12px 0;margin-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.2);">
-              <h3 style="margin:0 0 5px 0;color:#fff;font-size:20px;">🗺️ Mapa de Calor: <span style="color:#00A8FF;">{regiao_sel}</span></h3>
-              <p style="color:#cbd5e1;font-size:13px;margin:0;">{len(df_view)} estados • Hover para detalhes</p>
-            </div>""")
-            st.plotly_chart(build_choropleth(df_view, geojson), use_container_width=True)
-    else:
-        with st.container(border=True, key="card_bi_main"):
-            st.html(f"""
-            <div style="padding:0 0 12px 0;margin-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.2);">
-              <h3 style="margin:0 0 5px 0;color:#fff;font-size:20px;">📊 Análise Dinâmica: <span style="color:#00A8FF;">{regiao_sel}</span></h3>
-              <p style="color:#cbd5e1;font-size:13px;margin:0;">{len(df_view)} estados • Zoom / Hover nos gráficos</p>
-            </div>""")
-            col_bar, col_bubble = st.columns([2, 1])
-            with col_bar:
-                st.plotly_chart(build_bar(df_view), use_container_width=True)
-            with col_bubble:
-                st.plotly_chart(build_bubble(df_view), use_container_width=True)
-
-        st.html(f'<div class="insight-box"><div style="font-size:20px;">💡</div>'
-                f'<div><strong>Insight automático:</strong> {gerar_insight(df_view, k)}</div></div>')
-
-        with st.container(border=True, key="card_bi_extra"):
-            st.plotly_chart(build_treemap(df_view), use_container_width=True)
-
-    with st.expander("📋 Ranking Completo (abrir)", expanded=False):
-        tabela = df_view[["estado", "sigla", "capital", "regiao", "populacao_mi"]].copy()
-        tabela["populacao_mi"] = tabela["populacao_mi"].round(2)
-        tabela["% do Brasil"] = (tabela["populacao_mi"] / df["populacao_mi"].sum() * 100).round(1)
-        tabela = tabela.sort_values("populacao_mi", ascending=False).reset_index(drop=True)
-        tabela.columns = ["Estado", "Sigla", "Capital", "Região", "População (mi)", "% do Brasil"]
-        st.dataframe(tabela, use_container_width=True, hide_index=True)
-
+  st.markdown(
+    '<div style="display:flex;justify-content:space-between;padding-bottom:12px;'
+    'margin-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.18);">'
+    '<div><h3 style="margin:0;font-size:18px;color:#fff;">🎛 Brazil Counts Command Center</h3>'
+    '<span style="font-size:11px;letter-spacing:1.2px;color:#cbd5e1;text-transform:uppercase;">'
+    'Dashboard • Distribuição Populacional</span></div>'
+    '<div class="pill pill-gold">LIVE</div></div>'
+  , unsafe_allow_html=True)
+  col_filtro, col_btn = st.columns([3, 1])
+  with col_filtro:
+    regioes = ["Todas"] + sorted(df["regiao"].unique().tolist())
+    regiao_sel = st.selectbox("Filtrar por Região", regioes, index=0)
+  with col_btn:
+    st.markdown('<div style="height: 28px;"></div>', unsafe_allow_html=True)
+    st.button("🔥 ATUALIZAR")
+  if regiao_sel != "Todas": df_view = df[df["regiao"] == regiao_sel].copy()
+  else: df_view = df.copy()
+  k = kpis(df_view)
+  if k: render_kpis(df_view)
+  # Seletor de visualização (mobile-first)
+  modo_visual = st.radio("Visualização",
+    ["📊 Gráficos", "🗺️ Mapa"], horizontal=True, label_visibility="collapsed", key="modo_visual"
+  )
+  if modo_visual == "🗺️ Mapa" and geojson is not None:
+    with st.container(border=True, key="card_bi_map"):
+      st.html(f"""
+        <div style="padding:0 0 12px 0;margin-bottom:8px;border-bottom:2px solid rgba(255,255,255,0.2);">
+          <h3 style="margin:0 0 5px 0;color:#fff;font-size:20px;">🗺️ Mapa de Calor: 
+            <span style="color:#00A8FF;">{regiao_sel}</span>
+          </h3>
+          <p style=
+            "color:#cbd5e1;font-size:13px;margin:0;">{len(df_view)} estados • Hover para detalhes
+          </p>
+        </div>""")
+      st.plotly_chart(build_choropleth(df_view, geojson), use_container_width=True)
+  else:
+    with st.container(border=True, key="card_bi_main"):
+      st.html(f"""
+        <div style="padding:0 0 12px 0;margin-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.2);">
+          <h3 style="margin:0 0 5px 0;color:#fff;font-size:20px;">📊 Análise Dinâmica: 
+            <span style="color:#00A8FF;">{regiao_sel}</span>
+          </h3>
+          <p style=
+            "color:#cbd5e1;font-size:13px;margin:0;">{len(df_view)} estados • Zoom / Hover nos gráficos
+          </p>
+        </div>"""
+      )
+      col_bar, col_bubble = st.columns([2, 1])
+      with col_bar: st.plotly_chart(build_bar(df_view), use_container_width=True)
+      with col_bubble: st.plotly_chart(build_bubble(df_view), use_container_width=True)
+      st.html(f'<div class="insight-box"><div style="font-size:20px;">💡</div>'
+        f'<div><strong>Insight automático:</strong> {gerar_insight(df_view, k)}</div></div>')
+  with st.container(border=True, key="card_bi_extra"):
+    st.plotly_chart(build_treemap(df_view), use_container_width=True)
+  with st.expander("📋 Ranking Completo (abrir)", expanded=False):
+    tabela = df_view[["estado", "sigla", "capital", "regiao", "populacao_mi"]].copy()
+    tabela["populacao_mi"] = tabela["populacao_mi"].round(2)
+    tabela["% do Brasil"] = (tabela["populacao_mi"] / df["populacao_mi"].sum() * 100).round(1)
+    tabela = tabela.sort_values("populacao_mi", ascending=False).reset_index(drop=True)
+    tabela.columns = ["Estado", "Sigla", "Capital", "Região", "População (mi)", "% do Brasil"]
+    st.dataframe(tabela, use_container_width=True, hide_index=True)
 
 # ─── Fluxo principal ───
 render_css()
 render_header()
 render_hero()
-
-try:
-    df = load_data()
+try: df = load_data()
 except FileNotFoundError as e:
-    st.error(f"❌ {e}")
-    st.stop()
-
+  st.error(f"❌ {e}")
+  st.stop()
 geojson = load_geojson()
-
 render_dashboard(df, geojson)
 render_footer()
