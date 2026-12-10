@@ -20,6 +20,7 @@
 
 ---
 
+
 <h2>📚 Tabela de Conteúdo:</h2>
 
 | 💻 O Projeto | 🛠 Técnico | 🤝 Comunidade |
@@ -113,7 +114,7 @@ requests>=2.31.0
 
 > Sem planilha. Sem atualização manual. Sem copiar dados. É download + `Pandas` + `Plotly` + `Streamlit`.
 
-<h3>Por que `Streamlit` + `Plotly` e não planilha?</h3>
+<h3>Por que <code>Streamlit</code> + <code>Plotly</code> e não Planilha?</h3>
 
 > O `Streamlit` + `Plotly` dão filtro , hover , zoom e recálculo em tempo real. Com planilha , cada filtro seria manual , sem mapa de calor e sem histórico no `Git.`
 
@@ -203,7 +204,7 @@ requests>=2.31.0
 
 <h2 id="licenca">11. 📄 Licença:</h2>
 
-Este Projeto está Licenciado sob a:  &nbsp;[Licença MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square) &nbsp; e também é: `Open Source.`
+Este Projeto está Licenciado sob a:  &nbsp;![Licença MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square) &nbsp; e também é: `Open Source.`
 
 
 ---
